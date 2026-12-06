@@ -1,0 +1,38 @@
+name: Docker build and image scan
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  docker-build:
+    name: Build images and scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate compose file
+        run: |
+          cp .env.example .env
+          docker compose -f compose.yaml config -q
+      - name: Build backend image
+        run: docker build -t libra-backend:ci ./backend
+      - name: Build frontend image
+        run: docker build -t libra-frontend:ci ./frontend
+      - name: Trivy scan backend (report only)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: libra-backend:ci
+          severity: HIGH,CRITICAL
+          exit-code: "0"
+      - name: Trivy scan frontend (report only)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: libra-frontend:ci
+          severity: HIGH,CRITICAL
+          exit-code: "0"

@@ -1,0 +1,12 @@
+rules:
+  - id: library.jwt-decode-without-verification
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: jwt.decode parses claims but does not verify a token signature; use jwt.verify for authentication.
+    pattern: jwt.decode(...)
+
+  - id: library.dynamic-eval
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: Avoid eval with dynamic input; it can execute attacker-controlled code.
+    pattern: eval($INPUT)

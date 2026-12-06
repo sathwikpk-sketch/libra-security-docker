@@ -1,0 +1,4 @@
+# Local secrets are runtime configuration, never source code.
+.env
+.env.*
+**/node_modules/**

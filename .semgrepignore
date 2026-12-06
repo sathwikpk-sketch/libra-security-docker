@@ -1,0 +1,10 @@
+# Local secrets are runtime configuration, never source code.
+**/.env
+**/.env.*
+# Generated and third-party content.
+**/node_modules/**
+**/dist/**
+**/coverage/**
+reports/**
+evidence/**
+.git/**

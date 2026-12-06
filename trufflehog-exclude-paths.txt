@@ -1,0 +1,2 @@
+# Ignore only installed third-party package directories; their documentation contains dummy examples.
+(^|.*[\\/])node_modules([\\/].*|$)
