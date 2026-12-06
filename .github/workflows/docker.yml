@@ -19,6 +19,7 @@ jobs:
       - name: Validate compose file
         run: |
           cp .env.example .env
+          cp backend/.env.example backend/.env
           docker compose -f compose.yaml config -q
       - name: Build backend image
         run: docker build -t libra-backend:ci ./backend
